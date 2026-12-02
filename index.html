@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141613">
+<title>秦韵灯叙 · 扫灯见长安</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 墨玉青 · 宣纸 · 朱砂 · 鎏金 */
+  --ink:#141613;
+  --ink-2:#1d211d;
+  --ink-3:#2a2f2a;
+  --jade:#2f3d38;
+  --jade-2:#43554e;
+  --paper:#f3ede2;
+  --paper-2:#e8dfd0;
+  --paper-3:#d9ccb8;
+  --cinnabar:#b8422f;
+  --cinnabar-2:#d05a44;
+  --gold:#c9a063;
+  --gold-2:#e2c08c;
+  --text:#eae3d6;
+  --text-dim:rgba(234,227,214,.62);
+  --text-faint:rgba(234,227,214,.38);
+  --line:rgba(234,227,214,.12);
+  --card:rgba(255,255,255,.045);
+  --radius:18px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Serif SC",-apple-system,"PingFang SC","Microsoft YaHei",serif;
+  background:var(--ink);color:var(--text);
+  line-height:1.7;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  max-width:520px;margin:0 auto;position:relative;
+}
+img{display:block;width:100%;object-fit:cover}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit}
+
+/* ============ 顶栏 ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  max-width:520px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 20px 12px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:.4s cubic-bezier(.4,0,.2,1);
+  background:transparent;
+}
+.nav.solid{
+  background:rgba(20,22,19,.82);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  border-bottom:1px solid var(--line);
+}
+.nav .brand{font-size:15px;letter-spacing:.28em;font-weight:600;color:var(--text)}
+.nav .brand em{font-style:normal;color:var(--gold);font-size:10px;letter-spacing:.2em;display:block;margin-top:1px;font-weight:400}
+.nav .menu{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;background:rgba(255,255,255,.04);position:relative;
+}
+.nav .menu span{display:block;width:14px;height:1px;background:var(--text);position:relative}
+.nav .menu span::before,.nav .menu span::after{content:"";position:absolute;left:0;width:14px;height:1px;background:var(--text)}
+.nav .menu span::before{top:-4px}.nav .menu span::after{top:4px}
+.nav .menu .dot{
+  position:absolute;top:5px;right:5px;min-width:14px;height:14px;border-radius:7px;
+  background:var(--cinnabar);color:#fff;font-size:9px;line-height:14px;text-align:center;
+  font-family:ui-monospace,monospace;padding:0 3px;display:none;
+}
+.nav .menu .dot.on{display:block}
+
+/* ============ 首屏 ============ */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.14) translateY(-2%)}}
+.hero-img::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(20,22,19,.65) 0%,rgba(20,22,19,.15) 28%,rgba(20,22,19,.35) 58%,rgba(20,22,19,.96) 92%),
+    radial-gradient(120% 60% at 50% 100%,rgba(184,66,47,.18),transparent 70%);
+}
+.hero-inner{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 26px calc(52px + var(--safe-b));max-width:520px;margin:0 auto;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  padding:6px 13px;border-radius:100px;
+  border:1px solid rgba(201,160,99,.42);background:rgba(201,160,99,.1);
+  font-size:11px;letter-spacing:.22em;color:var(--gold-2);margin-bottom:22px;
+  backdrop-filter:blur(10px);
+}
+.hero-badge i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block;box-shadow:0 0 8px var(--gold)}
+.hero h1{font-size:46px;line-height:1.14;font-weight:900;letter-spacing:.06em;margin-bottom:16px}
+.hero h1 b{color:var(--gold-2);font-weight:900}
+.hero .sub{font-size:13.5px;color:var(--text-dim);letter-spacing:.06em;line-height:1.9;margin-bottom:30px;max-width:330px}
+.hero .loc{
+  display:flex;align-items:center;gap:14px;padding:14px 0;
+  border-top:1px solid var(--line);font-size:12px;color:var(--text-faint);letter-spacing:.1em;
+}
+.hero .loc b{color:var(--text);font-weight:600;letter-spacing:.04em}
+.scroll-hint{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  font-size:9.5px;letter-spacing:.3em;color:var(--text-faint);
+}
+.scroll-hint .bar{width:1px;height:26px;background:linear-gradient(180deg,var(--gold),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.3;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ============ 通用区块 ============ */
+section{padding:56px 22px;position:relative}
+.sec-tag{
+  display:flex;align-items:center;gap:10px;margin-bottom:9px;
+  font-size:10.5px;letter-spacing:.3em;color:var(--gold);font-weight:600;
+}
+.sec-tag::before{content:"";width:18px;height:1px;background:var(--gold);opacity:.6}
+.sec-title{font-size:26px;font-weight:700;letter-spacing:.03em;margin-bottom:8px;line-height:1.35}
+.sec-desc{font-size:12.5px;color:var(--text-dim);line-height:1.85;margin-bottom:28px}
+
+/* ============ 灯牌信息条 ============ */
+.lamp-card{
+  margin:0 22px;margin-top:-40px;position:relative;z-index:5;
+  background:linear-gradient(150deg,rgba(47,61,56,.92),rgba(29,33,29,.96));
+  border:1px solid rgba(201,160,99,.22);border-radius:var(--radius);
+  padding:20px;backdrop-filter:blur(24px);
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.7);
+}
+.lamp-card .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.lamp-card .nm{font-size:15px;letter-spacing:.14em;font-weight:600}
+.lamp-card .nm small{display:block;font-size:10px;color:var(--text-faint);letter-spacing:.16em;margin-top:3px;font-weight:400}
+.lamp-card .sn{
+  font-family:ui-monospace,monospace;font-size:11px;color:var(--gold-2);
+  padding:5px 10px;border:1px solid rgba(201,160,99,.3);border-radius:6px;letter-spacing:.08em;
+}
+.lamp-card .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:15px}
+.lamp-card .st{text-align:center}
+.lamp-card .st b{display:block;font-size:19px;color:var(--gold-2);font-weight:700;letter-spacing:.02em}
+.lamp-card .st span{font-size:10px;color:var(--text-faint);letter-spacing:.1em}
+
+/* ============ 景区横向卡 ============ */
+.scroller{display:flex;gap:14px;overflow-x:auto;padding:0 22px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.spot{
+  flex:0 0 260px;scroll-snap-align:center;border-radius:16px;overflow:hidden;position:relative;
+  height:330px;background:var(--ink-3);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.9);
+}
+.spot img{height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.spot:active img{transform:scale(1.06)}
+.spot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 32%,rgba(15,17,15,.94) 88%)}
+.spot .info{position:absolute;left:0;right:0;bottom:0;padding:18px;z-index:2}
+.spot .lv{
+  display:inline-block;font-size:9.5px;letter-spacing:.16em;padding:3px 8px;border-radius:4px;
+  background:rgba(184,66,47,.92);color:#fff;margin-bottom:9px;font-weight:600;
+}
+.spot h3{font-size:17px;font-weight:700;letter-spacing:.03em;margin-bottom:5px}
+.spot .meta{font-size:11px;color:rgba(234,227,214,.6);letter-spacing:.04em;display:flex;gap:10px;flex-wrap:wrap}
+.spot .meta i{font-style:normal;display:flex;align-items:center;gap:3px}
+
+/* ============ 非遗解码 ============ */
+.heritage{display:flex;flex-direction:column;gap:12px}
+.h-item{
+  display:flex;gap:16px;padding:14px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);
+  transition:.3s;align-items:center;
+}
+.h-item:active{background:rgba(255,255,255,.07);transform:scale(.99)}
+.h-item .pic{width:74px;height:74px;border-radius:11px;overflow:hidden;flex:none;position:relative}
+.h-item .pic img{height:100%}
+.h-item .txt{flex:1;min-width:0}
+.h-item .kicker{font-size:9.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:4px}
+.h-item h4{font-size:15px;font-weight:600;letter-spacing:.02em;margin-bottom:4px}
+.h-item p{font-size:11.5px;color:var(--text-dim);line-height:1.62;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.h-item .arr{width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--text-faint);font-size:11px}
+
+/* ============ 风味 ============ */
+.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.food{
+  border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);
+}
+.food img{height:106px}
+.food .fb{padding:11px 12px 13px}
+.food h4{font-size:13px;font-weight:600;margin-bottom:2px;letter-spacing:.02em}
+.food span{font-size:10.5px;color:var(--text-faint);letter-spacing:.03em}
+
+/* ============ 匠人直连 ============ */
+.maker{
+  border-radius:var(--radius);overflow:hidden;position:relative;
+  border:1px solid rgba(201,160,99,.2);
+}
+.maker img{height:200px}
+.maker::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,19,.12),rgba(20,22,19,.96) 72%)}
+.maker .mb{position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2}
+.maker .mb h4{font-size:16px;font-weight:700;margin-bottom:6px;letter-spacing:.03em}
+.maker .mb p{font-size:11.5px;color:var(--text-dim);line-height:1.7;margin-bottom:14px}
+.maker .cta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:100px;
+  background:linear-gradient(120deg,var(--cinnabar),var(--cinnabar-2));
+  font-size:12px;font-weight:600;letter-spacing:.06em;color:#fff;
+  box-shadow:0 8px 24px -8px rgba(184,66,47,.8);
+}
+.prod-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.prod{
+  display:flex;gap:12px;align-items:center;padding:11px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);
+  transition:.25s;
+}
+.prod:active{background:rgba(255,255,255,.08)}
+.prod .ph{width:52px;height:52px;border-radius:9px;flex:none;overflow:hidden;background:var(--ink-3)}
+.prod .ph img{height:100%}
+.prod .pn{flex:1;min-width:0}
+.prod .pn b{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px}
+.prod .pn span{font-size:10px;color:var(--text-faint);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod .pp{font-size:13px;color:var(--gold-2);font-weight:700;font-family:ui-monospace,monospace}
+.prod .pp small{font-size:9px;font-weight:400;color:var(--text-faint)}
+
+/* ============ 底部栏 ============ */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:90;max-width:520px;margin:0 auto;
+  background:rgba(20,22,19,.9);backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:9px 0 calc(9px + var(--safe-b));
+}
+.bn{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:var(--text-faint);letter-spacing:.08em;position:relative}
+.bn.on{color:var(--gold-2)}
+.bn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bn .badge{
+  position:absolute;top:-2px;right:calc(50% - 18px);min-width:15px;height:15px;border-radius:8px;
+  background:var(--cinnabar);color:#fff;font-size:9.5px;line-height:15px;text-align:center;
+  font-family:ui-monospace,monospace;padding:0 3px;display:none;
+}
+.bn .badge.on{display:block}
+body{padding-bottom:64px}
+
+/* ============ 入场动画 ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 页面栈 ============ */
+.page{
+  position:fixed;inset:0;z-index:150;max-width:520px;margin:0 auto;
+  background:var(--ink);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.page.open{display:block;animation:pageIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageIn{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.page-nav{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:12px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 18px 12px;
+  background:rgba(20,22,19,.94);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.page-nav .bk{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;flex:none;
+}
+.page-nav .bk svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.page-nav h2{font-size:15px;font-weight:600;letter-spacing:.08em}
+.page-nav .r{margin-left:auto;font-size:11px;color:var(--text-faint)}
+.page-body{padding:0 0 calc(100px + var(--safe-b))}
+
+/* ============ 商品卡 ============ */
+.goods-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:16px}
+.goods{
+  border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  transition:.25s;text-align:left;width:100%;
+}
+.goods:active{transform:scale(.985);background:rgba(255,255,255,.075)}
+.goods .gi{position:relative;aspect-ratio:1}
+.goods .gi img{width:100%;height:100%}
+.goods .gi .tag{
+  position:absolute;left:7px;top:7px;font-size:9px;letter-spacing:.1em;
+  padding:2px 6px;border-radius:4px;background:rgba(20,22,19,.78);
+  border:1px solid rgba(201,160,99,.4);color:var(--gold-2);backdrop-filter:blur(6px);
+}
+.goods .gb{padding:10px 11px 12px}
+.goods .gb h4{font-size:12.5px;font-weight:600;line-height:1.45;margin-bottom:5px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.goods .gb .row{display:flex;align-items:baseline;justify-content:space-between}
+.goods .price{font-family:ui-monospace,monospace;font-size:14px;font-weight:700;color:var(--gold-2)}
+.goods .price small{font-size:10px;color:var(--text-faint);font-weight:400;margin-left:1px}
+.goods .sold{font-size:9.5px;color:var(--text-faint)}
+
+/* ============ 商品详情 ============ */
+.gdetail .big{aspect-ratio:4/3;overflow:hidden;max-height:46vh}
+.gdetail .big img{width:100%;height:100%}
+.gdetail .main{padding:18px 20px}
+.gdetail .ptag{
+  display:inline-block;font-size:9.5px;letter-spacing:.16em;color:var(--gold);
+  border:1px solid rgba(201,160,99,.35);border-radius:4px;padding:3px 7px;margin-bottom:10px;
+}
+.gdetail h3{font-size:20px;font-weight:700;line-height:1.4;margin-bottom:8px;letter-spacing:.02em}
+.gdetail .sub{font-size:12px;color:var(--text-dim);margin-bottom:14px}
+.gdetail .prow{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
+.gdetail .prow .now{font-family:ui-monospace,monospace;font-size:26px;font-weight:700;color:var(--gold-2)}
+.gdetail .prow .now small{font-size:13px}
+.gdetail .prow .was{font-size:12px;color:var(--text-faint);text-decoration:line-through}
+.gdetail .specs{display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--line);padding-top:16px}
+.gdetail .spec{display:flex;font-size:12px;line-height:1.8}
+.gdetail .spec b{width:72px;flex:none;color:var(--text-faint);font-weight:400}
+.gdetail .spec span{color:var(--text-dim);flex:1}
+.gdetail .story{
+  margin-top:16px;padding:14px;border-radius:12px;
+  background:linear-gradient(150deg,rgba(47,61,56,.5),rgba(29,33,29,.6));
+  border:1px solid var(--line);
+}
+.gdetail .story b{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--gold);margin-bottom:7px}
+.gdetail .story p{font-size:12px;color:var(--text-dim);line-height:1.85}
+
+/* ============ 底部操作条 ============ */
+.actbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:180;max-width:520px;margin:0 auto;
+  display:flex;align-items:center;gap:10px;
+  padding:12px 18px calc(12px + var(--safe-b));
+  background:rgba(20,22,19,.96);backdrop-filter:blur(24px);
+  border-top:1px solid var(--line);
+}
+.actbar .ghost{
+  flex:none;padding:12px 16px;border-radius:100px;border:1px solid var(--line);
+  font-size:12.5px;color:var(--text-dim);white-space:nowrap;
+}
+.actbar .ghost.on{border-color:var(--gold);color:var(--gold-2)}
+.actbar .main-btn{
+  flex:1;padding:13px;border-radius:100px;text-align:center;
+  background:linear-gradient(120deg,var(--cinnabar),var(--cinnabar-2));
+  font-size:13.5px;font-weight:600;letter-spacing:.06em;color:#fff;
+  box-shadow:0 10px 28px -10px rgba(184,66,47,.9);
+}
+.actbar .main-btn:disabled{opacity:.4;box-shadow:none}
+.actbar .main-btn.gold{background:linear-gradient(120deg,#b89257,var(--gold-2));color:#231d12}
+.actbar .qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:100px;overflow:hidden;flex:none}
+.actbar .qty button{width:34px;height:38px;font-size:16px;color:var(--text-dim);display:grid;place-items:center}
+.actbar .qty span{width:30px;text-align:center;font-family:ui-monospace,monospace;font-size:13px}
+
+/* ============ 购物车 ============ */
+.cart-item{
+  display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);
+}
+.cart-item .ci{width:74px;height:74px;border-radius:10px;overflow:hidden;flex:none}
+.cart-item .ci img{width:100%;height:100%}
+.cart-item .cb{flex:1;min-width:0;display:flex;flex-direction:column}
+.cart-item .cb h4{font-size:13px;font-weight:600;line-height:1.45;margin-bottom:4px}
+.cart-item .cb .var{font-size:10.5px;color:var(--text-faint);margin-bottom:auto}
+.cart-item .cb .bottom{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.cart-item .cb .pr{font-family:ui-monospace,monospace;font-size:14px;font-weight:700;color:var(--gold-2)}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:100px;overflow:hidden}
+.stepper button{width:28px;height:26px;font-size:14px;color:var(--text-dim);display:grid;place-items:center}
+.stepper span{width:26px;text-align:center;font-family:ui-monospace,monospace;font-size:12px}
+.del{margin-left:10px;font-size:10.5px;color:var(--text-faint);text-decoration:underline;text-underline-offset:3px}
+
+.empty{
+  padding:70px 30px;text-align:center;
+}
+.empty .ic{
+  width:72px;height:72px;margin:0 auto 18px;border-radius:50%;
+  border:1px dashed rgba(201,160,99,.35);display:grid;place-items:center;
+}
+.empty .ic svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.3;opacity:.7}
+.empty h4{font-size:14px;font-weight:600;margin-bottom:7px}
+.empty p{font-size:11.5px;color:var(--text-faint);line-height:1.8;margin-bottom:22px}
+.empty .go{
+  display:inline-block;padding:10px 22px;border-radius:100px;
+  border:1px solid rgba(201,160,99,.45);color:var(--gold-2);font-size:12px;letter-spacing:.08em;
+}
+
+.sum-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line);
+  font-size:11px;color:var(--text-faint);
+}
+.sum-bar b{color:var(--gold-2);font-size:12px}
+
+/* ============ 表单 ============ */
+.form{padding:6px 20px 20px}
+.form .row{margin-bottom:2px}
+.form .lb{font-size:10.5px;letter-spacing:.18em;color:var(--gold);margin:18px 0 7px;font-weight:600}
+.form .lb:first-child{margin-top:14px}
+.inp{
+  width:100%;padding:13px 15px;border-radius:11px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);
+  color:var(--text);font-size:13.5px;outline:none;transition:.25s;
+}
+.inp::placeholder{color:rgba(234,227,214,.28)}
+.inp:focus{border-color:rgba(201,160,99,.6);background:rgba(255,255,255,.07)}
+.inp.err{border-color:rgba(208,90,68,.8)}
+.tip{font-size:10.5px;color:var(--text-faint);margin-top:6px;line-height:1.6}
+.tip.warn{color:#e08a76}
+
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.chip{
+  padding:9px 14px;border-radius:100px;border:1px solid var(--line);
+  font-size:12px;color:var(--text-dim);transition:.2s;display:flex;flex-direction:column;align-items:flex-start;
+}
+.chip.on{border-color:var(--gold);background:rgba(201,160,99,.12);color:var(--gold-2)}
+.chip small{font-size:9.5px;opacity:.7;margin-top:1px}
+
+.pay-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.pay{
+  display:flex;align-items:center;gap:12px;padding:14px;
+  border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035);
+  transition:.2s;width:100%;text-align:left;
+}
+.pay.on{border-color:rgba(201,160,99,.65);background:rgba(201,160,99,.08)}
+.pay .pi{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:16px}
+.pay .pt{flex:1}
+.pay .pt b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.pay .pt span{font-size:10.5px;color:var(--text-faint)}
+.pay .pk{width:18px;height:18px;border-radius:50%;border:1px solid rgba(234,227,214,.3);flex:none;position:relative}
+.pay.on .pk{border-color:var(--gold)}
+.pay.on .pk::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--gold)}
+
+/* ============ 清单 / 订单 ============ */
+.panel-box{
+  margin:16px 20px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.032);overflow:hidden;
+}
+.panel-box .hd{
+  padding:12px 15px;border-bottom:1px solid var(--line);
+  font-size:10.5px;letter-spacing:.18em;color:var(--gold);font-weight:600;
+}
+.panel-box .lines{padding:6px 15px 12px}
+.li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:12px}
+.li .n{flex:1;color:var(--text-dim);line-height:1.6}
+.li .v{color:var(--text);text-align:right;max-width:55%;line-height:1.6;flex:none}
+.li .v.mono{font-family:ui-monospace,monospace}
+.li.total{border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}
+.li.total .n{color:var(--text);font-size:13px}
+.li.total .v{color:var(--gold-2);font-size:19px;font-weight:700;font-family:ui-monospace,monospace}
+
+.order-goods{display:flex;gap:10px;padding:10px 0;align-items:center;border-bottom:1px solid var(--line)}
+.order-goods:last-child{border-bottom:none}
+.order-goods img{width:48px;height:48px;border-radius:8px;flex:none}
+.order-goods .og{flex:1;min-width:0}
+.order-goods .og b{display:block;font-size:12px;font-weight:600;line-height:1.4;margin-bottom:2px}
+.order-goods .og span{font-size:10px;color:var(--text-faint)}
+.order-goods .oq{font-family:ui-monospace,monospace;font-size:12px;color:var(--text-dim)}
+
+/* ============ 结果页 ============ */
+.result{padding:56px 26px 30px;text-align:center}
+.result .ring{
+  width:84px;height:84px;margin:0 auto 22px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid rgba(201,160,99,.4);
+  background:radial-gradient(circle,rgba(201,160,99,.16),transparent 70%);
+  animation:pop .5s cubic-bezier(.2,1.3,.5,1);
+}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.result .ring svg{width:34px;height:34px;stroke:var(--gold-2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.result h3{font-size:21px;font-weight:700;letter-spacing:.03em;margin-bottom:8px}
+.result p{font-size:12.5px;color:var(--text-dim);line-height:1.9}
+.result .ordno{
+  display:inline-block;margin-top:16px;padding:7px 15px;border-radius:8px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  font-family:ui-monospace,monospace;font-size:12px;color:var(--gold-2);letter-spacing:.06em;
+}
+
+/* ============ 溯源时间轴 ============ */
+.tl{padding:8px 4px 0}
+.tl .ti{display:flex;gap:12px;position:relative;padding-bottom:18px}
+.tl .ti:last-child{padding-bottom:0}
+.tl .ti::before{
+  content:"";position:absolute;left:5px;top:14px;bottom:0;width:1px;
+  background:linear-gradient(180deg,var(--line),transparent);
+}
+.tl .ti:last-child::before{display:none}
+.tl .dot{
+  width:11px;height:11px;border-radius:50%;flex:none;margin-top:5px;
+  border:1px solid rgba(201,160,99,.5);background:var(--ink);
+}
+.tl .ti.done .dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px rgba(201,160,99,.5)}
+.tl .tx{flex:1}
+.tl .tx b{display:block;font-size:12.5px;font-weight:600;margin-bottom:2px}
+.tl .tx span{font-size:11px;color:var(--text-faint);line-height:1.6}
+
+/* ============ Toast ============ */
+.toast{
+  position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);
+  z-index:400;padding:11px 20px;border-radius:100px;
+  background:rgba(30,34,30,.96);border:1px solid rgba(201,160,99,.35);
+  font-size:12.5px;color:var(--text);letter-spacing:.03em;
+  opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1);
+  backdrop-filter:blur(12px);white-space:nowrap;max-width:90vw;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 扫码起手 ============ */
+.fab-cart{
+  position:fixed;right:18px;bottom:calc(84px + var(--safe-b));z-index:95;
+  width:50px;height:50px;border-radius:50%;
+  background:linear-gradient(150deg,var(--cinnabar),var(--cinnabar-2));
+  display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(184,66,47,.9);
+  transition:.3s;
+}
+.fab-cart svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fab-cart .badge{
+  position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;
+  background:var(--gold);color:#231d12;font-size:10px;line-height:19px;
+  font-family:ui-monospace,monospace;font-weight:700;padding:0 4px;display:none;
+}
+.fab-cart .badge.on{display:block}
+
+/* 微信/手机适配 */
+@media(min-width:521px){
+  body{box-shadow:0 0 80px rgba(0,0,0,.6)}
+  .nav,.bottom-nav,.page,.actbar,.toast{box-shadow:0 0 0 1px var(--line)}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<nav class="nav" id="nav">
+  <div class="brand">秦韵灯叙<em>QIN YUN DENG XU</em></div>
+  <div class="menu" onclick="openAbout()">
+    <span></span>
+    <div class="dot" id="navDot">0</div>
+  </div>
+</nav>
+
+<!-- 首屏 -->
+<header class="hero">
+  <div class="hero-img"><img src="asset/hero-night.jpg" alt="西安城墙夜色"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><i></i>第 001 盏 · 已识别</div>
+    <h1>灯亮起时<br><b>长安醒了</b></h1>
+    <p class="sub">你手中的这盏灯，纹样取自秦腔脸谱与华州皮影。扫开它，走进这盏灯背后的城。</p>
+    <div class="loc">
+      <div><b>陕西 · 西安</b><br>九区四县 · 三秦腹地</div>
+      <div style="margin-left:auto;text-align:right">已收录<br><b>5A 景区 5 处</b></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>下 滑 探 索</span><span class="bar"></span></div>
+</header>
+
+<!-- 灯牌信息 -->
+<div class="lamp-card reveal">
+  <div class="row">
+    <div class="nm">剪纸灯笼款<small>非遗工艺 · 手工裱糊</small></div>
+    <div class="sn">SN 001</div>
+  </div>
+  <div class="stats">
+    <div class="st"><b>4</b><span>非遗工艺</span></div>
+    <div class="st"><b>3</b><span>已访城市</span></div>
+    <div class="st"><b>12</b><span>纹样已解锁</span></div>
+  </div>
+</div>
+
+<!-- 5A 景区 -->
+<section>
+  <div class="sec-tag reveal">壹 · 山河</div>
+  <div class="sec-title reveal">必去的五处陕西</div>
+  <div class="sec-desc reveal">从秦砖汉瓦到盛唐宫阙，一条线串起陕西最硬气的五处 5A。</div>
+</section>
+<div class="scroller reveal" id="spots"></div>
+
+<!-- 非遗 -->
+<section>
+  <div class="sec-tag reveal">贰 · 匠心</div>
+  <div class="sec-title reveal">灯上这四门手艺</div>
+  <div class="sec-desc reveal">点开看看，你手上这盏灯的纹样，是从哪儿来的。</div>
+  <div class="heritage" id="heritage"></div>
+</section>
+
+<!-- 风味 -->
+<section style="padding-top:0">
+  <div class="sec-tag reveal">叁 · 烟火</div>
+  <div class="sec-title reveal">碳水之都的底气</div>
+  <div class="sec-desc reveal">泡馍、biangbiang 面、肉夹馍、甑糕——陕西人的一天从不将就。</div>
+  <div class="food-grid reveal" id="foodGrid"></div>
+</section>
+
+<!-- 匠人 -->
+<section style="padding-top:0">
+  <div class="sec-tag reveal">肆 · 带走</div>
+  <div class="sec-title reveal">每件都能查到匠人</div>
+  <div class="sec-desc reveal">不做旅游商店堆货。签约本地工坊，扫码可查制作者与溯源。</div>
+  <div class="maker reveal">
+    <img src="asset/maker-hands.jpg" alt="竹编匠人编灯环">
+    <div class="mb">
+      <h4>李师傅 · 汉中竹编</h4>
+      <p>编这一只灯环要 6 小时。<br>竹丝劈到 0.8 毫米，手一抖就断。</p>
+      <div class="cta" onclick="openShop()">进匠人小铺 →</div>
+    </div>
+  </div>
+  <div class="prod-list reveal" id="homeProds"></div>
+</section>
+
+<!-- 浮动购物车 -->
+<button class="fab-cart" onclick="openCart()" aria-label="购物车">
+  <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.7l2.4 12h11l2-9H7"/></svg>
+  <span class="badge" id="fabBadge">0</span>
+</button>
+
+<!-- 底部 -->
+<nav class="bottom-nav">
+  <div class="bn on" onclick="goHome()">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+    <span>灯叙</span>
+  </div>
+  <div class="bn" onclick="goSpots()">
+    <svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    <span>景区</span>
+  </div>
+  <div class="bn" onclick="openShop()">
+    <svg viewBox="0 0 24 24"><path d="M6 7h12l-1.2 12.5a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+    <span>风物</span>
+  </div>
+  <div class="bn" onclick="openOrders()">
+    <svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 8h6M9 12h6"/></svg>
+    <span>订单</span>
+  </div>
+  <div class="bn" onclick="openAbout()">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.6"/></svg>
+    <span>关于</span>
+  </div>
+</nav>
+
+<!-- 页面栈容器 -->
+<div id="stack"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   数据：仅陕西
+   ========================================================= */
+const SPOTS = [
+  {id:'warriors', name:'秦始皇兵马俑', lv:'5A', img:'asset/spot-warriors.jpg', time:'建议 3h', dist:'距市中心 38km',
+   desc:'世界第八大奇迹，8000 陶俑列阵。一号坑 6000 余尊，每一张脸都不重样。',
+   tips:['旺季提前 3 天在官方小程序预约','一号坑顺时针走，末尾人最少','铜车马在文物陈列厅，别错过']},
+  {id:'pagoda', name:'大雁塔·大唐芙蓉园', lv:'5A', img:'asset/spot-pagoda.jpg', time:'夜游 19:00-22:00', dist:'距市中心 5km',
+   desc:'盛唐气象的复刻，玄奘译经之地。塔身七层，登顶可俯瞰曲江。',
+   tips:['北广场音乐喷泉 21:00 场，提前 20 分钟占位','大慈恩寺门票与登塔票分开买','芙蓉园夜景比白天好看很多']},
+  {id:'huaqing', name:'华清宫', lv:'5A', img:'asset/spot-huaqing.jpg', time:'建议 2.5h', dist:'距市中心 30km',
+   desc:'唐代皇家温泉，西安事变发生地。唐华清宫御汤遗址就在园内。',
+   tips:['《长恨歌》实景演出 4—10 月，需单独订票','骊山索道可上烽火台','和兵马俑同一天逛最顺路']},
+  {id:'huashan', name:'华山', lv:'5A', img:'asset/spot-huashan.jpg', time:'建议 1 天', dist:'距西安 120km',
+   desc:'奇险天下第一山，五岳之西岳。长空栈道与鹞子翻身要单独排队。',
+   tips:['北上西下最省力，西峰索道排队长','手套必须买，铁链很磨手','山上温差大，带一件外套']},
+  {id:'famen', name:'法门寺', lv:'5A', img:'asset/spot-famen.jpg', time:'建议 2h', dist:'距西安 110km',
+   desc:'皇家寺庙，地宫出土佛指舍利。唐代八位皇帝六迎佛骨于此。',
+   tips:['合十舍利塔与老寺院分两区','舍利逢初一十五及节假日展出','珍宝馆的秘色瓷是国宝级']}
+];
+
+const HERITAGE = [
+  {id:'qinqiang', k:'秦腔 · 净角脸谱', name:'火焰纹眉', img:'asset/her-qinqiang.jpg',
+   body:'秦腔是中国最古老的剧种之一，2006 年列入首批国家级非遗名录。灯罩正面的火焰纹眉，取自净角脸谱——眉形上挑如焰，象征人物刚烈性格；以鼻梁为中轴严格镜像，是秦腔脸谱最核心的构图法则。',
+   points:['2006 年首批国家级非物质文化遗产','火焰眉形：上挑如焰，象征刚烈','对称骨架：以鼻梁为中轴镜像','留白眼窝：光透过去形成层次']},
+  {id:'shadow', k:'华州皮影 · 牛皮镂刻', name:'推皮走刀', img:'asset/her-shadow.jpg',
+   body:'华州（今渭南华州区）皮影，2006 年列入国家级非遗。以「推皮走刀」著称——不是刀动，是皮转，刀口干净利落、留皮宽窄极有讲究。灯里那片会转的影盘，就是它。',
+   points:['2006 年国家级非物质文化遗产','推皮走刀：皮转刀不动','留皮宽度 ≥1.2mm，否则易断','影盘转速 3r/min，投影放大 16.7 倍']},
+  {id:'papercut', k:'陕北剪纸 · 安塞', name:'云勾团花', img:'asset/her-papercut.jpg',
+   body:'安塞、延川一带的剪纸粗犷夸张、讲究「剪味」，不追求写实，追求一刀下去的干脆。灯罩外圈的连续边饰，用的就是安塞团花的云勾纹变体。',
+   points:['安塞剪纸：粗犷夸张，讲究剪味','团花六瓣式：对称连续构图','云勾纹：卷云与回勾结合的边饰','灯罩边饰带宽 9mm，连续排布']},
+  {id:'yaozhou', k:'耀州窑 · 刻花青瓷', name:'斜刀刻花', img:'asset/her-yaozhou.jpg',
+   body:'铜川耀州窑，宋代六大窑系之一，「巧如范金、精比琢玉」。它的斜刀刻花层次分明，一刀下去深浅立现。木座侧面的浅浮雕，取自耀州窑刻花牡丹纹。',
+   points:['宋代六大窑系之一','斜刀刻花：一刀分深浅','巧如范金，精比琢玉','木座浮雕深 0.8–1.2mm，分层斜刀']}
+];
+
+const FOODS = [
+  {name:'羊肉泡馍', sub:'老孙家 · 百年老号', img:'asset/food-paomo.jpg'},
+  {name:'biangbiang 面', sub:'裤带宽 · 油泼辣子', img:'asset/food-biang.jpg'},
+  {name:'腊汁肉夹馍', sub:'白吉馍 · 三秦套餐', img:'asset/food-roujiamo.jpg'},
+  {name:'甑糕', sub:'蜜枣糯米 · 回坊早点', img:'asset/food-zenggao.jpg'}
+];
+
+/* 商品库：价格单位 元 */
+const GOODS = [
+  {id:'p1', name:'临潼石榴 · 果园直发', img:'asset/prod-pomegranate.jpg', price:39, was:58,
+   unit:'5 斤装', tag:'产地直发', sold:1284, cat:'风物',
+   maker:'临潼区秦陵街道 · 王建国果园', batch:'LT-2026-1118',
+   specs:[['规格','5 斤 / 箱（8–10 个）'],['品种','净皮甜石榴'],['产地','西安市临潼区'],['发货','48h 内，顺丰冷链'],
+          ['保质','常温 15 天，冷藏 30 天']],
+   story:'临潼石榴自汉代张骞引种，已有两千余年栽培史。王建国的果园在骊山北麓，昼夜温差大，籽粒软、甜度高。每箱贴溯源码，可查到采摘日期与地块编号。'},
+
+  {id:'p2', name:'华州皮影小件 · 手工镂刻', img:'asset/prod-shadowframe.jpg', price:128, was:168,
+   unit:'含框 / 幅', tag:'非遗手作', sold:376, cat:'非遗',
+   maker:'渭南华州区 · 汪天稳工坊', batch:'HZ-2026-0922',
+   specs:[['规格','约 22×30cm 含实木框'],['材质','秦川黄牛皮，手工雕刻'],['工艺','推皮走刀，植物染料上色'],
+          ['框材','黑胡桃木'],['附赠','收藏证书 + 匠人签名卡']],
+   story:'华州皮影以「推皮走刀」闻名——刀不动，皮在转。一件人物需刻 3000 余刀，走刀要一气呵成，中途停手纹路就断了。汪师傅 1978 年入行，工坊现有 6 位师傅。'},
+
+  {id:'p3', name:'黄桂稠酒 · 唐代酿法', img:'asset/prod-wine.jpg', price:45, was:0,
+   unit:'500ml / 瓶', tag:'老字号', sold:2109, cat:'风物',
+   maker:'西安回坊 · 老徐家稠酒坊', batch:'XJ-2026-1128',
+   specs:[['规格','500ml / 瓶'],['酒精度','≤1% vol（微醺型）'],['原料','糯米、黄桂、酒曲'],
+          ['工艺','古法发酵 7 天，不蒸馏'],['保质','冷藏 15 天，开瓶即饮']],
+   story:'黄桂稠酒是唐代「玉浮梁」的延续，李白斗酒诗百篇喝的就是它。以糯米发酵、不蒸馏，米浆稠白，撒上黄桂（桂花）。徐家做了四代人，坚持不用防腐剂。'},
+
+  {id:'p4', name:'秦腔脸谱手绘摆件', img:'asset/prod-maskstand.jpg', price:86, was:118,
+   unit:'单只 / 含底座', tag:'非遗手作', sold:642, cat:'非遗',
+   maker:'西安 · 李继友脸谱工作室', batch:'QQ-2026-1005',
+   specs:[['规格','高约 16cm 含底座'],['材质','陶胎，手工彩绘'],['纹样','净角火焰纹眉'],
+          ['底座','实木烤漆'],['附赠','纹样说明卡 + 编号证书']],
+   story:'秦腔脸谱不同于京剧，线条更粗、色块更大，远看也要立得住。这件取的是净角「火焰眉」，眉梢上挑，用朱砂与松烟墨手绘，每只笔触都不同。'},
+
+  {id:'p5', name:'耀州窑刻花茶盏 · 双只装', img:'asset/her-yaozhou.jpg', price:198, was:258,
+   unit:'2 只 / 盒', tag:'非遗手作', sold:208, cat:'非遗',
+   maker:'铜川黄堡镇 · 耀州窑传承工坊', batch:'YZ-2026-0814',
+   specs:[['规格','口径 9cm，容量 80ml'],['材质','陶瓷，橄榄青釉'],['工艺','斜刀刻花，一次高温烧成'],
+          ['窑口','铜川黄堡镇'],['附赠','锦盒 + 收藏证书']],
+   story:'耀州窑是宋代六大窑系之一，「巧如范金，精比琢玉」。刻花讲究「一刀分深浅」——斜刀下去，釉薄处透出胎色，釉厚处积成深绿，层次全靠刀工。'},
+
+  {id:'p6', name:'安塞剪纸窗花 · 六枚套装', img:'asset/her-papercut.jpg', price:58, was:78,
+   unit:'6 枚 / 套', tag:'非遗手作', sold:931, cat:'非遗',
+   maker:'延安安塞区 · 侯雪昭剪纸社', batch:'AS-2026-1020',
+   specs:[['规格','每枚约 15×15cm'],['材质','安徽泾县宣纸，朱砂染色'],['工艺','纯手工剪制，非刻制'],
+          ['纹样','云勾团花、抓髻娃娃等 6 种'],['包装','牛皮纸信封 + 说明卡']],
+   story:'安塞剪纸讲究「剪味」——不用刻刀，全靠一把剪刀走线，所以边缘带锯齿感，粗犷有力。侯雪昭是省级代表性传承人，这套是合作社的妇女们一起剪的。'},
+
+  {id:'p7', name:'富平柿饼 · 霜降后采', img:'asset/food-zenggao.jpg', price:68, was:88,
+   unit:'2 斤装', tag:'产地直发', sold:1567, cat:'风物',
+   maker:'渭南富平县 · 曹村合作社', batch:'FP-2026-1106',
+   specs:[['规格','2 斤 / 袋（约 20 枚）'],['品种','尖柿，吊饼工艺'],['产地','渭南市富平县'],
+          ['采摘','霜降后，自然挂霜'],['保质','冷藏 6 个月']],
+   story:'富平柿饼是「中国柿乡」的名片，霜降后采摘、去皮、吊挂晾晒 40 余天，糖分外渗结成白霜。不用硫熏，霜越白说明晒得越透。'},
+
+  {id:'p8', name:'秦韵灯叙 · 同款小夜灯', img:'asset/hero-night.jpg', price:299, was:399,
+   unit:'台', tag:'本款', sold:86, cat:'灯',
+   maker:'长安大学工程训练中心 · 项目组', batch:'SN-'+'001',
+   specs:[['规格','Ø120 × H140mm'],['材质','黑胡桃木座 + 宣纸灯罩'],['光源','2700K 暖白，≤2W'],
+          ['控制','触摸三档 + 可转影盘'],['电源','Type-C 充电，续航 12h']],
+   story:'就是你现在手上这盏。整机五层可拆，不用一颗螺丝，全靠磁吸定位。灯罩纹样取自秦腔火焰纹眉与安塞团花，影盘可转，投在墙上是一出小皮影。'}
+];
+
+const GOODS_MAP = Object.fromEntries(GOODS.map(g=>[g.id,g]));
+
+/* =========================================================
+   状态 & 存储
+   ========================================================= */
+const LS = {cart:'qydx_cart_v1', orders:'qydx_orders_v1', addr:'qydx_addr_v1'};
+const readLS = (k,f)=>{ try{ return JSON.parse(localStorage.getItem(k)) ?? f; }catch(e){ return f; } };
+const writeLS = (k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+
+let cart = readLS(LS.cart, []);          // [{id, qty}]
+let orders = readLS(LS.orders, []);
+let addr = readLS(LS.addr, null);
+
+const money = n => n.toFixed(2).replace(/\.00$/,'');
+const cartCount = () => cart.reduce((s,i)=>s+i.qty,0);
+const cartTotal = () => cart.reduce((s,i)=>s+(GOODS_MAP[i.id]?.price||0)*i.qty,0);
+
+function saveCart(){ writeLS(LS.cart, cart); syncBadge(); }
+function syncBadge(){
+  const n = cartCount();
+  [['fabBadge',n],['navDot',n]].forEach(([id,v])=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.textContent = v>99?'99+':v;
+    el.classList.toggle('on', v>0);
+  });
+  // 购物车页面里的角标
+  document.querySelectorAll('[data-cart-badge]').forEach(el=>{
+    el.textContent = n>99?'99+':n;
+    el.classList.toggle('on', n>0);
+  });
+}
+
+/* =========================================================
+   Toast
+   ========================================================= */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('on'), 1900);
+}
+
+/* =========================================================
+   页面栈
+   ========================================================= */
+const stackEl = document.getElementById('stack');
+const pages = [];   // [{el, onClose}]
+
+function pushPage(html, opts={}){
+  const el = document.createElement('div');
+  el.className = 'page';
+  el.innerHTML = html;
+  stackEl.appendChild(el);
+  // 强制 reflow 以触发动画
+  void el.offsetWidth;
+  el.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  pages.push({el, onClose:opts.onClose||null, key:opts.key||''});
+  return el;
+}
+
+function popPage(){
+  const p = pages.pop();
+  if(!p) return;
+  p.el.classList.remove('open');
+  setTimeout(()=>p.el.remove(), 260);
+  if(!pages.length) document.body.style.overflow = '';
+  if(p.onClose) p.onClose();
+}
+
+function closeAll(){
+  while(pages.length) popPage();
+}
+
+// 统一返回按钮
+function backBar(title, right=''){
+  return `<div class="page-nav">
+    <button class="bk" onclick="popPage()" aria-label="返回">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <h2>${title}</h2>
+    ${right?`<div class="r">${right}</div>`:''}
+  </div>`;
+}
+
+/* =========================================================
+   首页渲染
+   ========================================================= */
+const spotsEl = document.getElementById('spots');
+SPOTS.forEach(s=>{
+  const d = document.createElement('div');
+  d.className = 'spot';
+  d.innerHTML = `<img src="${s.img}" alt="${s.name}">
+    <div class="info">
+      <span class="lv">${s.lv} 景区</span>
+      <h3>${s.name}</h3>
+      <div class="meta"><i>${s.time}</i><i>${s.dist}</i></div>
+    </div>`;
+  d.onclick = ()=>openSpot(s);
+  spotsEl.appendChild(d);
+});
+
+const herEl = document.getElementById('heritage');
+HERITAGE.forEach(h=>{
+  const d = document.createElement('div');
+  d.className = 'h-item';
+  d.innerHTML = `<div class="pic"><img src="${h.img}" alt="${h.name}"></div>
+    <div class="txt">
+      <div class="kicker">${h.k}</div>
+      <h4>${h.name}</h4>
+      <p>${h.body}</p>
+    </div>
+    <div class="arr">›</div>`;
+  d.onclick = ()=>openHeritage(h);
+  herEl.appendChild(d);
+});
+
+const foodEl = document.getElementById('foodGrid');
+FOODS.forEach(f=>{
+  const d = document.createElement('div');
+  d.className = 'food';
+  d.innerHTML = `<img src="${f.img}" alt="${f.name}">
+    <div class="fb"><h4>${f.name}</h4><span>${f.sub}</span></div>`;
+  foodEl.appendChild(d);
+});
+
+const homeProdEl = document.getElementById('homeProds');
+['p1','p2','p3'].forEach(id=>{
+  const g = GOODS_MAP[id];
+  const d = document.createElement('div');
+  d.className = 'prod';
+  d.innerHTML = `<div class="ph"><img src="${g.img}" alt="${g.name}"></div>
+    <div class="pn"><b>${g.name}</b><span>${g.maker.split(' · ')[1]||g.maker}</span></div>
+    <div class="pp">¥${money(g.price)}<small>/${g.unit.replace(/\s*\/.*/,'')}</small></div>`;
+  d.onclick = ()=>openGoods(id);
+  homeProdEl.appendChild(d);
+});
+
+/* =========================================================
+   景区 / 非遗详情
+   ========================================================= */
+function openSpot(s){
+  pushPage(`
+    <div class="page-nav">
+      <button class="bk" onclick="popPage()"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>${s.name}</h2>
+    </div>
+    <div class="page-body">
+      <img src="${s.img}" style="height:230px" alt="${s.name}">
+      <div style="padding:18px 20px 0">
+        <span class="gdetail-ptag" style="display:inline-block;font-size:9.5px;letter-spacing:.16em;color:#e2c08c;border:1px solid rgba(201,160,99,.35);border-radius:4px;padding:3px 7px;margin-bottom:10px">${s.lv} 景区</span>
+        <p style="font-size:13px;color:rgba(234,227,214,.62);line-height:1.9">${s.desc}</p>
+      </div>
+      <div class="panel-box">
+        <div class="hd">游 览 要 点</div>
+        <div class="lines">
+          <div class="li"><div class="n">建议时长</div><div class="v">${s.time}</div></div>
+          <div class="li"><div class="n">距离</div><div class="v">${s.dist}</div></div>
+          ${s.tips.map(t=>`<div class="li"><div class="n">·</div><div class="v" style="max-width:80%;text-align:left">${t}</div></div>`).join('')}
+        </div>
+      </div>
+      <div class="panel-box">
+        <div class="hd">灯 影 打 卡</div>
+        <div class="lines"><div class="li">
+          <div class="n">在景区现场把灯点亮，AR 会识别你的灯体编号并记录到访。集齐 5 处可兑换限定灯罩。</div>
+        </div></div>
+      </div>
+      <div style="padding:6px 20px 0">
+        <button class="main-btn" style="width:100%;padding:14px;border-radius:100px;background:linear-gradient(120deg,#b8422f,#d05a44);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.06em" onclick="toast('已加入行程 · 距你 5 处可打卡')">加入我的行程</button>
+      </div>
+    </div>`);
+}
+
+function openHeritage(h){
+  pushPage(`
+    <div class="page-nav">
+      <button class="bk" onclick="popPage()"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>${h.name}</h2>
+      <div class="r">灯面纹样解码</div>
+    </div>
+    <div class="page-body">
+      <img src="${h.img}" style="height:230px" alt="${h.name}">
+      <div style="padding:18px 20px 0">
+        <div style="font-size:10px;letter-spacing:.2em;color:#c9a063;margin-bottom:8px">${h.k}</div>
+        <p style="font-size:13px;color:rgba(234,227,214,.62);line-height:1.95">${h.body}</p>
+      </div>
+      <div class="panel-box">
+        <div class="hd">纹 样 要 点</div>
+        <div class="lines">${h.points.map(p=>`<div class="li"><div class="n">·</div><div class="v" style="max-width:85%;text-align:left">${p}</div></div>`).join('')}</div>
+      </div>
+    </div>`);
+}
+
+/* =========================================================
+   商城：商品列表
+   ========================================================= */
+let shopCat = '全部';
+
+function openShop(){
+  const cats = ['全部','非遗','风物','灯'];
+  renderShop(cats);
+}
+
+function renderShop(cats){
+  const bar = `<div class="page-nav">
+      <button class="bk" onclick="popPage()"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>匠人小铺</h2>
+      <div class="r" onclick="openCart()" style="cursor:pointer;color:#e2c08c">购物车 <span data-cart-badge>0</span></div>
+    </div>`;
+
+  const chips = `<div style="padding:14px 16px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none">
+    ${cats.map(c=>`<button class="chip ${shopCat===c?'on':''}" style="flex:none;padding:7px 15px" onclick="setCat('${c}')">${c}</button>`).join('')}
+  </div>`;
+
+  const list = GOODS.filter(g=>shopCat==='全部'||g.cat===shopCat);
+
+  const grid = `<div class="goods-grid">
+    ${list.map(g=>`<button class="goods" onclick="openGoods('${g.id}')">
+      <div class="gi"><img src="${g.img}" alt="${g.name}"><span class="tag">${g.tag}</span></div>
+      <div class="gb">
+        <h4>${g.name}</h4>
+        <div class="row">
+          <div class="price">¥${money(g.price)}<small>/${g.unit.replace(/\s*\/.*/,'')}</small></div>
+          <div class="sold">已售 ${g.sold}</div>
+        </div>
+      </div>
+    </button>`).join('')}
+  </div>`;
+
+  const foot = `<div style="padding:4px 22px 30px;font-size:10.5px;color:rgba(234,227,214,.38);line-height:1.9;text-align:center">
+    所有商品与本地工坊/合作社直签，可查匠人姓名、批次与原料来源。<br>本页为参赛演示，支付为模拟流程，不产生真实扣款。
+  </div>`;
+
+  const existing = pages.find(p=>p.key==='shop');
+  if(existing){
+    existing.el.innerHTML = bar + `<div class="page-body">${chips}${grid}${foot}</div>`;
+    syncBadge();
+    return;
+  }
+  pushPage(bar + `<div class="page-body">${chips}${grid}${foot}</div>`, {key:'shop'});
+  syncBadge();
+}
+
+function setCat(c){
+  shopCat = c;
+  const p = pages.find(x=>x.key==='shop');
+  if(p) p.el.querySelectorAll('.chip').forEach(ch=>ch.classList.toggle('on', ch.textContent===c));
+  // 重绘 grid
+  const cats = ['全部','非遗','风物','灯'];
+  const list = GOODS.filter(g=>shopCat==='全部'||g.cat===shopCat);
+  const grid = p.el.querySelector('.goods-grid');
+  if(grid){
+    grid.innerHTML = list.map(g=>`<button class="goods" onclick="openGoods('${g.id}')">
+      <div class="gi"><img src="${g.img}" alt="${g.name}"><span class="tag">${g.tag}</span></div>
+      <div class="gb">
+        <h4>${g.name}</h4>
+        <div class="row">
+          <div class="price">¥${money(g.price)}<small>/${g.unit.replace(/\s*\/.*/,'')}</small></div>
+          <div class="sold">已售 ${g.sold}</div>
+        </div>
+      </div>
+    </button>`).join('');
+  }
+  p.el.scrollTop = 0;
+}
+
+/* =========================================================
+   商品详情
+   ========================================================= */
+function openGoods(id){
+  const g = GOODS_MAP[id];
+  if(!g) return;
+  const key = 'goods-'+g.id;
+  const existing = pages.find(p=>p.key===key);
+  if(existing){
+    while(pages[pages.length-1]!==existing) popPage();
+    dqVal = 1;
+    const q = existing.el.querySelector('#dq');
+    if(q) q.textContent = '1';
+    syncBadge();
+    return;
+  }
+  const html = `
+    <div class="page-nav">
+      <button class="bk" onclick="popPage()"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>商品详情</h2>
+      <div class="r" onclick="openCart()" style="cursor:pointer;color:#e2c08c">购物车 <span data-cart-badge>0</span></div>
+    </div>
+    <div class="page-body gdetail">
+      <div class="big"><img src="${g.img}" alt="${g.name}"></div>
+      <div class="main">
+        <span class="ptag">${g.tag} · ${g.cat}</span>
+        <h3>${g.name}</h3>
+        <div class="sub">${g.unit} · 已售 ${g.sold}</div>
+        <div class="prow">
+          <div class="now"><small>¥</small>${money(g.price)}</div>
+          ${g.was?`<div class="was">¥${money(g.was)}</div>`:''}
+        </div>
+        <div class="specs">
+          ${g.specs.map(([k,v])=>`<div class="spec"><b>${k}</b><span>${v}</span></div>`).join('')}
+        </div>
+        <div class="story">
+          <b>匠 人 与 溯 源</b>
+          <p>${g.story}</p>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px dashed rgba(234,227,214,.12);font-size:11px;color:rgba(234,227,214,.4);line-height:1.9">
+            制作者：${g.maker}<br>批次号：<span style="font-family:ui-monospace,monospace;color:#e2c08c">${g.batch}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="actbar">
+      <button class="ghost" id="favBtn" onclick="toggleFav('${g.id}',this)">收藏</button>
+      <div class="qty">
+        <button onclick="detailQty(-1)">−</button><span id="dq">1</span><button onclick="detailQty(1)">+</button>
+      </div>
+      <button class="main-btn" onclick="addToCart('${g.id}', +document.getElementById('dq').textContent, true)">加入购物车</button>
+    </div>`;
+  pushPage(html, {key:'goods-'+g.id});
+  syncBadge();
+  detailQtyReset();
+}
+
+let dqVal = 1;
+function detailQtyReset(){ dqVal = 1; }
+function detailQty(d){
+  dqVal = Math.max(1, Math.min(99, dqVal + d));
+  const el = document.getElementById('dq');
+  if(el) el.textContent = dqVal;
+}
+
+const favs = readLS('qydx_fav_v1', []);
+function toggleFav(id, btn){
+  const i = favs.indexOf(id);
+  if(i>=0){ favs.splice(i,1); btn.textContent='收藏'; btn.classList.remove('on'); toast('已取消收藏'); }
+  else { favs.push(id); btn.textContent='已收藏'; btn.classList.add('on'); toast('已收藏'); }
+  writeLS('qydx_fav_v1', favs);
+}
+
+/* =========================================================
+   购物车
+   ========================================================= */
+function addToCart(id, qty=1, jump=false){
+  const item = cart.find(i=>i.id===id);
+  if(item) item.qty = Math.min(99, item.qty + qty);
+  else cart.push({id, qty});
+  saveCart();
+  toast(`已加入购物车 · ${GOODS_MAP[id].name.slice(0,10)}`);
+  if(jump) setTimeout(()=>{ popPage(); openCart(); }, 320);
+}
+
+function changeQty(id, d){
+  const item = cart.find(i=>i.id===id);
+  if(!item) return;
+  item.qty += d;
+  if(item.qty <= 0){ removeFromCart(id); return; }
+  if(item.qty > 99) item.qty = 99;
+  saveCart();
+  refreshCartUI();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(i=>i.id!==id);
+  saveCart();
+  refreshCartUI();
+  toast('已移出购物车');
+}
+
+function refreshCartUI(){
+  const p = pages.find(x=>x.key==='cart');
+  if(p){
+    const body = p.el.querySelector('.page-body');
+    if(body) body.innerHTML = cartBodyHTML();
+    updateCartBar();
+  }
+  syncBadge();
+}
+
+function cartBodyHTML(){
+  if(!cart.length){
+    return `<div class="empty">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.7l2.4 12h11l2-9H7"/></svg></div>
+      <h4>购物车是空的</h4>
+      <p>去小铺看看，每件都能查到做它的人。</p>
+      <div class="go" onclick="openShop()">逛逛匠人小铺</div>
+    </div>`;
+  }
+  const total = cartTotal();
+  const count = cartCount();
+  const ship = total >= 99 ? 0 : 12;
+  return `
+    <div class="sum-bar"><span>共 ${count} 件商品</span><span>${total>=99?'已满 ¥99 包邮':'还差 ¥'+money(99-total)+' 包邮'}</span></div>
+    ${cart.map(i=>{
+      const g = GOODS_MAP[i.id];
+      if(!g) return '';
+      return `<div class="cart-item">
+        <div class="ci"><img src="${g.img}" alt="${g.name}"></div>
+        <div class="cb">
+          <h4>${g.name}</h4>
+          <div class="var">${g.unit} · ${g.maker.split(' · ')[1]||g.maker}</div>
+          <div class="bottom">
+            <div class="pr">¥${money(g.price * i.qty)}</div>
+            <div style="display:flex;align-items:center">
+              <div class="stepper">
+                <button onclick="changeQty('${g.id}',-1)">−</button>
+                <span>${i.qty}</span>
+                <button onclick="changeQty('${g.id}',1)">+</button>
+              </div>
+              <span class="del" onclick="removeFromCart('${g.id}')">删除</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join('')}
+    <div style="padding:18px 20px 0;font-size:10.5px;color:rgba(234,227,214,.35);line-height:1.9">
+      满 ¥99 包邮 · 未满加收 ¥12 运费 · 演示环境不产生真实扣款
+    </div>`;
+}
+
+function openCart(){
+  const existing = pages.find(p=>p.key==='cart');
+  if(existing){
+    while(pages[pages.length-1]!==existing) popPage();
+    existing.el.querySelector('.page-body').innerHTML = cartBodyHTML();
+    updateCartBar();
+    syncBadge();
+    return;
+  }
+  const total = cartTotal();
+  const html = `
+    <div class="page-nav">
+      <button class="bk" onclick="popPage()"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>购物车</h2>
+      <div class="r">${cart.length} 种</div>
+    </div>
+    <div class="page-body">${cartBodyHTML()}</div>
+    <div class="actbar">
+      <div style="flex:1;font-size:11px;color:rgba(234,227,214,.5)">
+        合计<br><b style="font-size:18px;color:#e2c08c;font-family:ui-monospace,monospace" id="cartTotal">¥${money(total)}</b>
+      </div>
+      <button class="main-btn" id="checkoutBtn" onclick="goCheckout()" ${cart.length?'':'disabled'}>去结算</button>
+    </div>`;
+  pushPage(html, {key:'cart'});
+  syncBadge();
+}
+
+/* 购物车底部合计随增减实时刷新 */
+function updateCartBar(){
+  const p = pages.find(x=>x.key==='cart');
+  if(!p) return;
+  const t = p.el.querySelector('#cartTotal');
+  const b = p.el.querySelector('#checkoutBtn');
+  if(t) t.textContent = '¥' + money(cartTotal());
+  if(b) b.disabled = !cart.length;
+}
+
+/* =========================================================
+   结算：填写收货信息
+   ========================================================= */
+function goCheckout(){
+  if(!cart.length){ toast('购物车是空的'); return; }
+  const ck = pages.find(p=>p.key==='checkout');
+  if(ck) while(pages[pages.length-1]!==ck) popPage();
+  const total = cartTotal();
+  const ship = total >= 99 ? 0 : 12;
+  const a = addr || {name:'', phone:'', region:'陕西省 西安市 雁塔区', detail:''};
+
+  const html = `
+    ${backBar('填写订单')}
+    <div class="page-body">
+      <div class="panel-box" style="margin-top:14px">
+        <div class="hd">收 货 信 息</div>
+        <div class="form">
+          <div class="lb">收货人</div>
+          <input class="inp" id="fName" placeholder="请填写真实姓名" value="${a.name}">
+          <div class="lb">手机号</div>
+          <input class="inp" id="fPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" value="${a.phone}">
+          <div class="tip" id="phoneTip"></div>
+          <div class="lb">所在地区</div>
+          <input class="inp" id="fRegion" placeholder="省 市 区" value="${a.region}">
+          <div class="lb">详细地址</div>
+          <input class="inp" id="fDetail" placeholder="街道、门牌号、楼栋">
+          <div class="tip" id="detailTip">${a.detail ? '上次填写：'+a.detail : '陕西境内下单优先本地工坊直发'}</div>
+          <div class="chip-row">
+            <button class="chip" onclick="fillQuick(this,'陕西省 西安市 雁塔区','长安大学本部 · 工程训练中心')">长安大学</button>
+            <button class="chip" onclick="fillQuick(this,'陕西省 西安市 碑林区','')">碑林区</button>
+            <button class="chip" onclick="fillQuick(this,'陕西省 渭南市 华州区','')">华州区</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="hd">商 品 清 单</div>
+        <div class="lines">
+          ${cart.map(i=>{
+            const g = GOODS_MAP[i.id];
+            return `<div class="order-goods">
+              <img src="${g.img}" alt="${g.name}">
+              <div class="og"><b>${g.name}</b><span>${g.unit}</span></div>
+              <div class="oq">¥${money(g.price)} ×${i.qty}</div>
+            </div>`;
+          }).join('')}
+          <div class="li" style="margin-top:8px"><div class="n">商品小计</div><div class="v mono">¥${money(total)}</div></div>
+          <div class="li"><div class="n">运费</div><div class="v mono">${ship?'¥'+money(ship):'包邮'}</div></div>
+          <div class="li total"><div class="n">应付</div><div class="v">¥${money(total+ship)}</div></div>
+        </div>
+      </div>
+
+      <div style="padding:0 22px 24px;font-size:10.5px;color:rgba(234,227,214,.35);line-height:1.9">
+        提交后将进入支付页。本页面为参赛演示环境，不会真实扣款，也不会向任何第三方发送你的信息。
+      </div>
+    </div>
+    <div class="actbar">
+      <div style="flex:1;font-size:11px;color:rgba(234,227,214,.5)">
+        应付<br><b style="font-size:18px;color:#e2c08c;font-family:ui-monospace,monospace">¥${money(total+ship)}</b>
+      </div>
+      <button class="main-btn" onclick="submitCheckout()">提交订单</button>
+    </div>`;
+
+  pushPage(html, {key:'checkout'});
+  if(a.detail){
+    const el = document.getElementById('fDetail');
+    if(el) el.value = a.detail;
+  }
+}
+
+function fillQuick(btn, region, detail){
+  document.getElementById('fRegion').value = region;
+  if(detail) document.getElementById('fDetail').value = detail;
+  document.getElementById('fDetail').focus();
+}
+
+function submitCheckout(){
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const region = document.getElementById('fRegion').value.trim();
+  const detail = document.getElementById('fDetail').value.trim();
+
+  let ok = true;
+  const mark = (id, bad)=>{
+    const el = document.getElementById(id);
+    if(el) el.classList.toggle('err', bad);
+    if(bad) ok = false;
+  };
+  mark('fName', name.length < 2);
+  const phoneOk = /^1[3-9]\d{9}$/.test(phone);
+  mark('fPhone', !phoneOk);
+  document.getElementById('phoneTip').textContent = phoneOk ? '' : (phone ? '手机号格式不对，应为 1 开头的 11 位' : '请填写手机号，用于接收发货通知');
+  mark('fRegion', region.length < 4);
+  mark('fDetail', detail.length < 4);
+
+  if(!ok){ toast('还有几项没填对'); return; }
+
+  addr = {name, phone, region, detail};
+  writeLS(LS.addr, addr);
+
+  const total = cartTotal();
+  const ship = total >= 99 ? 0 : 12;
+  openPay({name, phone, region, detail, goods: cart.map(i=>({id:i.id, qty:i.qty})), total, ship});
+}
+
+/* =========================================================
+   支付
+   ========================================================= */
+let payMethod = 'wechat';
+function openPay(order){
+  const html = `
+    ${backBar('确认支付')}
+    <div class="page-body">
+      <div class="panel-box" style="margin-top:14px">
+        <div class="hd">订 单 金 额</div>
+        <div class="lines">
+          <div class="li total" style="border-top:none;margin-top:0;padding-top:6px">
+            <div class="n">应付金额</div><div class="v">¥${money(order.total + order.ship)}</div>
+          </div>
+          <div class="li" style="padding-top:0"><div class="n" style="font-size:10.5px">含运费 ${order.ship?'¥'+money(order.ship):'（包邮）'}</div><div class="v"></div></div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="hd">收 货 到</div>
+        <div class="lines">
+          <div class="li"><div class="n">${order.name} · ${order.phone}</div><div class="v" style="max-width:58%;font-size:11.5px">${order.region}<br>${order.detail}</div></div>
+        </div>
+      </div>
+
+      <div style="padding:20px 20px 6px;font-size:10.5px;letter-spacing:.18em;color:#c9a063;font-weight:600">支 付 方 式</div>
+      <div style="padding:0 20px">
+        <div class="pay-list">
+          <button class="pay on" onclick="pickPay(this,'wechat')">
+            <div class="pi" style="background:linear-gradient(145deg,#1aad19,#129611);color:#fff">微</div>
+            <div class="pt"><b>微信支付</b><span>推荐使用 · 演示环境模拟</span></div>
+            <div class="pk"></div>
+          </button>
+          <button class="pay" onclick="pickPay(this,'alipay')">
+            <div class="pi" style="background:linear-gradient(145deg,#2a9bf5,#1677ff);color:#fff">支</div>
+            <div class="pt"><b>支付宝</b><span>演示环境模拟</span></div>
+            <div class="pk"></div>
+          </button>
+          <button class="pay" onclick="pickPay(this,'card')">
+            <div class="pi" style="background:linear-gradient(145deg,#3a3f3a,#222);color:#e2c08c;font-size:14px">卡</div>
+            <div class="pt"><b>银行卡</b><span>储能卡 · 演示环境模拟</span></div>
+            <div class="pk"></div>
+          </button>
+        </div>
+      </div>
+
+      <div style="padding:20px 22px 24px;font-size:10.5px;color:rgba(234,227,214,.35);line-height:1.9">
+        点击「确认支付」后将走一遍完整下单链路：生成订单号 → 写入本地订单 → 进入支付结果页。<br>
+        这是<b style="color:#e2c08c">模拟支付</b>，不会调用任何真实支付接口，也不会产生扣款。
+      </div>
+    </div>
+    <div class="actbar">
+      <div style="flex:1;font-size:11px;color:rgba(234,227,214,.5)">
+        实付<br><b style="font-size:18px;color:#e2c08c;font-family:ui-monospace,monospace">¥${money(order.total + order.ship)}</b>
+      </div>
+      <button class="main-btn gold" onclick='doPay(${JSON.stringify(order).replace(/'/g,"&#39;")})'>确认支付</button>
+    </div>`;
+  pushPage(html, {key:'pay'});
+}
+
+function pickPay(el, m){
+  payMethod = m;
+  el.parentElement.querySelectorAll('.pay').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function genOrderNo(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  const stamp = `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+  return 'QY' + stamp + String(Math.floor(Math.random()*900+100));
+}
+
+function doPay(order){
+  let btn = document.querySelector('.page.open .main-btn.gold');
+  if(btn){ btn.textContent = '支付中…'; btn.disabled = true; }
+
+  setTimeout(()=>{
+    const no = genOrderNo();
+    const now = Date.now();
+    const rec = {
+      no,
+      goods: order.goods,
+      total: order.total,
+      ship: order.ship,
+      pay: order.total + order.ship,
+      method: payMethod,
+      addr: {name:order.name, phone:order.phone, region:order.region, detail:order.detail},
+      status: 'paid',
+      time: now
+    };
+    orders.unshift(rec);
+    writeLS(LS.orders, orders);
+    cart = [];
+    saveCart();
+
+    // 关掉支付页，打开结果页
+    popPage();
+    openResult(rec);
+  }, 900);
+}
+
+/* =========================================================
+   支付结果 / 订单详情
+   ========================================================= */
+function openResult(rec){
+  const html = `
+    <div class="page-nav">
+      <button class="bk" onclick="closeAll()"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>支付成功</h2>
+    </div>
+    <div class="page-body">
+      <div class="result">
+        <div class="ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l5 5L19 6.5"/></svg></div>
+        <h3>已支付 ¥${money(rec.pay)}</h3>
+        <p>工坊会在 24 小时内确认，发货后短信通知。<br>每件商品附匠人溯源卡，可查制作人与批次。</p>
+        <div class="ordno">${rec.no}</div>
+      </div>
+      <div class="panel-box">
+        <div class="hd">订 单 摘 要</div>
+        <div class="lines">
+          ${rec.goods.map(i=>{
+            const g = GOODS_MAP[i.id];
+            return `<div class="order-goods">
+              <img src="${g.img}" alt="${g.name}">
+              <div class="og"><b>${g.name}</b><span>${g.unit}</span></div>
+              <div class="oq">×${i.qty}</div>
+            </div>`;
+          }).join('')}
+          <div class="li total"><div class="n">实付</div><div class="v">¥${money(rec.pay)}</div></div>
+        </div>
+      </div>
+      <div class="panel-box">
+        <div class="hd">配 送 信 息</div>
+        <div class="lines">
+          <div class="li"><div class="n">${rec.addr.name} · ${rec.addr.phone}</div><div class="v" style="max-width:58%;font-size:11.5px">${rec.addr.region}<br>${rec.addr.detail}</div></div>
+        </div>
+      </div>
+      <div style="padding:0 20px 10px;display:flex;gap:10px">
+        <button class="ghost" style="flex:1;padding:13px;border-radius:100px;border:1px solid rgba(234,227,214,.12);font-size:12.5px;color:rgba(234,227,214,.62)" onclick="openOrders()">查看订单</button>
+        <button class="main-btn" style="flex:1;padding:13px;border-radius:100px" onclick="closeAll();openShop()">继续逛</button>
+      </div>
+      <div style="padding:16px 22px 30px;font-size:10.5px;color:rgba(234,227,214,.32);line-height:1.9;text-align:center">
+        本单为演示环境模拟，未产生真实交易。
+      </div>
+    </div>`;
+  pushPage(html, {key:'result'});
+}
+
+function openOrders(){
+  const list = orders.length ? orders.map(o=>{
+    const d = new Date(o.time);
+    const t = `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    const n = o.goods.reduce((s,i)=>s+i.qty,0);
+    const title = o.goods.length===1 ? GOODS_MAP[o.goods[0].id].name : `${GOODS_MAP[o.goods[0].id].name} 等 ${o.goods.length} 种`;
+    return `<div class="panel-box" style="margin:12px 18px;cursor:pointer" onclick="openOrderDetail('${o.no}')">
+      <div class="hd" style="display:flex;justify-content:space-between;align-items:center">
+        <span style="letter-spacing:.02em;font-size:11px">${o.no}</span>
+        <span style="color:#e2c08c;letter-spacing:.06em">已支付</span>
+      </div>
+      <div class="lines" style="padding-top:0">
+        <div class="li"><div class="n" style="color:var(--text);font-size:12.5px">${title}</div><div class="v mono">¥${money(o.pay)}</div></div>
+        <div class="li" style="padding-top:0"><div class="n" style="font-size:10.5px">${t} · 共 ${n} 件</div><div class="v" style="font-size:10.5px">查看详情 ›</div></div>
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 8h6M9 12h6"/></svg></div>
+      <h4>还没有订单</h4>
+      <p>下一单试试，从选品到支付整条链路都能走通。</p>
+      <div class="go" onclick="openShop()">去挑一件</div>
+    </div>`;
+
+  const existing = pages.find(p=>p.key==='orders');
+  if(existing){
+    existing.el.querySelector('.page-body').innerHTML = list;
+    return;
+  }
+  pushPage(`${backBar('我的订单', orders.length+' 单')}<div class="page-body" style="padding-top:4px">${list}</div>`, {key:'orders'});
+}
+
+function openOrderDetail(no){
+  const o = orders.find(x=>x.no===no);
+  if(!o) return;
+  const d = new Date(o.time);
+  const t = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const payName = {wechat:'微信支付', alipay:'支付宝', card:'银行卡'}[o.method] || '在线支付';
+
+  const html = `
+    ${backBar('订单详情')}
+    <div class="page-body">
+      <div class="panel-box" style="margin-top:14px">
+        <div class="hd">物 流 追 踪</div>
+        <div class="lines">
+          <div class="tl">
+            <div class="ti done"><div class="dot"></div><div class="tx"><b>已支付</b><span>${t} · ${payName}</span></div></div>
+            <div class="ti"><div class="dot"></div><div class="tx"><b>工坊备货</b><span>预计 24 小时内确认</span></div></div>
+            <div class="ti"><div class="dot"></div><div class="tx"><b>已发货</b><span>待更新</span></div></div>
+            <div class="ti"><div class="dot"></div><div class="tx"><b>已签收</b><span>待更新</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="hd">商 品 · 可 溯 源</div>
+        <div class="lines">
+          ${o.goods.map(i=>{
+            const g = GOODS_MAP[i.id];
+            return `<div class="order-goods">
+              <img src="${g.img}" alt="${g.name}">
+              <div class="og"><b>${g.name}</b><span>${g.maker} · 批次 ${g.batch}</span></div>
+              <div class="oq">¥${money(g.price)}×${i.qty}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="hd">费 用 与 收 货</div>
+        <div class="lines">
+          <div class="li"><div class="n">商品小计</div><div class="v mono">¥${money(o.total)}</div></div>
+          <div class="li"><div class="n">运费</div><div class="v mono">${o.ship?'¥'+money(o.ship):'包邮'}</div></div>
+          <div class="li total"><div class="n">实付</div><div class="v">¥${money(o.pay)}</div></div>
+          <div class="li" style="border-top:1px dashed var(--line);margin-top:8px;padding-top:12px">
+            <div class="n">收货信息</div>
+            <div class="v" style="max-width:60%;font-size:11.5px">${o.addr.name} ${o.addr.phone}<br>${o.addr.region}<br>${o.addr.detail}</div>
+          </div>
+          <div class="li"><div class="n">订单编号</div><div class="v mono" style="font-size:11px">${o.no}</div></div>
+        </div>
+      </div>
+
+      <div style="padding:0 20px 30px;display:flex;gap:10px">
+        <button class="ghost" style="flex:1;padding:13px;border-radius:100px;border:1px solid rgba(234,227,214,.12);font-size:12.5px;color:rgba(234,227,214,.62)" onclick="toast('演示环境 · 不发起真实退款')">申请售后</button>
+        <button class="main-btn" style="flex:1;padding:13px;border-radius:100px" onclick="reorder('${o.no}')">再来一单</button>
+      </div>
+    </div>`;
+  pushPage(html, {key:'order-'+no});
+}
+
+function reorder(no){
+  const o = orders.find(x=>x.no===no);
+  if(!o) return;
+  o.goods.forEach(i=>{
+    const it = cart.find(c=>c.id===i.id);
+    if(it) it.qty = Math.min(99, it.qty + i.qty);
+    else cart.push({id:i.id, qty:i.qty});
+  });
+  saveCart();
+  closeAll();
+  setTimeout(()=>{ openCart(); toast('已按上次订单重新加购'); }, 120);
+}
+
+/* =========================================================
+   关于
+   ========================================================= */
+function openAbout(){
+  const html = `
+    ${backBar('关于这盏灯')}
+    <div class="page-body">
+      <div class="panel-box" style="margin-top:14px">
+        <div class="hd">灯 体 规 格</div>
+        <div class="lines">
+          <div class="li"><div class="n">Ø120 × H140mm，黑胡桃木座 + 手工竹编环</div></div>
+          <div class="li"><div class="n">宣纸剪纸灯罩，激光精切纹样</div></div>
+          <div class="li"><div class="n">双层可转影盘，电机驱动形成流动皮影投影</div></div>
+          <div class="li"><div class="n">2700K 暖光，整机功耗 ≤2W</div></div>
+          <div class="li"><div class="n">五层可拆，磁吸定位，不用一颗螺丝</div></div>
+        </div>
+      </div>
+      <div class="panel-box">
+        <div class="hd">四 条 扫 码 链 路</div>
+        <div class="lines">
+          <div class="li"><div class="n">正面铜铭牌 · 二维码（25×25mm，激光刻码）</div></div>
+          <div class="li"><div class="n">底座底部 · NFC 标签（免扫码，贴一下即开）</div></div>
+          <div class="li"><div class="n">灯罩纹样 · 扫图识纹样出处</div></div>
+          <div class="li"><div class="n">灯体编号 · 查这盏灯的生产与匠人记录</div></div>
+        </div>
+      </div>
+      <div class="panel-box">
+        <div class="hd">文 化 考 据</div>
+        <div class="lines"><div class="li"><div class="n">秦腔、华州皮影、安塞剪纸、耀州窑，均为陕西境内国家级非遗项目，纹样来源可现场出示实物对照。</div></div></div>
+      </div>
+      <div class="panel-box">
+        <div class="hd">参 赛 信 息</div>
+        <div class="lines"><div class="li"><div class="n">中国大学生工程实践与创新能力大赛<br>陕西省专项赛道 · 三秦文化工程设计与制作</div></div></div>
+      </div>
+      <div style="padding:6px 20px 30px">
+        <button style="width:100%;padding:14px;border-radius:100px;border:1px solid rgba(234,227,214,.12);font-size:13px;color:rgba(234,227,214,.62)" onclick="popPage()">收起</button>
+      </div>
+    </div>`;
+  pushPage(html, {key:'about'});
+}
+
+/* =========================================================
+   首页滚动 & 动画
+   ========================================================= */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('solid', window.scrollY > 60);
+}, {passive:true});
+
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+function goHome(){ closeAll(); window.scrollTo({top:0,behavior:'smooth'}); }
+function goSpots(){ closeAll(); document.getElementById('spots').scrollIntoView({behavior:'smooth',block:'center'}); }
+
+/* 初始化角标 */
+syncBadge();
+</script>
+</body>
+</html>
